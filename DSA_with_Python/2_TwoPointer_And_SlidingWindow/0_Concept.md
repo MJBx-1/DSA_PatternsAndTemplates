@@ -1,0 +1,84 @@
+
+# Two Pointer and Sliding Window Techniques
+
+## Two Pointer Technique
+
+The **two-pointer** technique is a common algorithmic approach that uses two pointers to iterate over a data structure (like an array or a string) in a way that is efficient. This technique is especially useful for problems that involve searching pairs in a sorted array, subarrays, or partitioning.
+
+### Common Template
+
+```python
+def two_pointer(arr):
+    left, right = 0, len(arr) - 1
+    while left < right:
+        # Do something with arr[left] and arr[right]
+        if some_condition:
+            left += 1
+        else:
+            right -= 1
+```
+
+### Common Use Cases:
+- Finding pairs with a specific sum.
+- Checking for palindromes.
+- Sorting arrays and finding intersections.
+
+### Example Problem: Find Two Sum in a Sorted Array
+
+```python
+def two_sum_sorted(arr, target):
+    left, right = 0, len(arr) - 1
+    while left < right:
+        current_sum = arr[left] + arr[right]
+        if current_sum == target:
+            return (left, right)
+        elif current_sum < target:
+            left += 1
+        else:
+            right -= 1
+    return None
+```
+
+---
+
+## Sliding Window Technique
+
+The **sliding window** technique is used for solving problems that involve subarrays or substrings of a fixed size. The "window" slides over the array or string, and we keep track of the window contents efficiently, without recalculating for each new position.
+
+### Common Template
+
+```python
+def sliding_window(arr, k):
+    window_sum = sum(arr[:k])  # Sum of first window
+    max_sum = window_sum
+    for i in range(k, len(arr)):
+        window_sum += arr[i] - arr[i - k]  # Slide the window forward
+        max_sum = max(max_sum, window_sum)
+    return max_sum
+```
+
+### Common Use Cases:
+- Finding the maximum sum of a subarray of size `k`.
+- Longest substring with certain properties (unique characters, repeating characters, etc.).
+- Minimum size subarray with a sum greater than or equal to a target.
+
+### Example Problem: Maximum Sum Subarray of Size K
+
+```python
+def max_sum_subarray(arr, k):
+    max_sum = 0
+    window_sum = sum(arr[:k])
+    max_sum = window_sum
+    for i in range(k, len(arr)):
+        window_sum = window_sum - arr[i - k] + arr[i]
+        max_sum = max(max_sum, window_sum)
+    return max_sum
+```
+
+---
+
+## Two Pointer vs Sliding Window
+
+Both techniques are based on manipulating two pointers but are suited for different types of problems:
+- **Two Pointer**: Best for problems where two independent pointers iterate over the data structure, like searching for pairs, or traversing from both ends.
+- **Sliding Window**: Best for problems that require continuous subarrays or substrings and focus on efficiently updating the current window's contents.
