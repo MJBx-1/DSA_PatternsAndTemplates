@@ -82,3 +82,43 @@ def max_sum_subarray(arr, k):
 Both techniques are based on manipulating two pointers but are suited for different types of problems:
 - **Two Pointer**: Best for problems where two independent pointers iterate over the data structure, like searching for pairs, or traversing from both ends.
 - **Sliding Window**: Best for problems that require continuous subarrays or substrings and focus on efficiently updating the current window's contents.
+
+
+## Types
+
+### 1. Count Subarrays with *Exactly* K Distinct Elements
+
+To solve this type of problem efficiently, we can use a **sliding window technique** along with a **hashmap** to keep track of distinct elements. The key idea is that the count of subarrays with exactly `K` distinct elements can be derived by:
+
+
+```py
+    Count_exactly_K = Count_at_most_K−Count_at_most_K-1
+```
+
+
+Where:
+- `Count_at_most_K` is the number of subarrays with **at most** `K` distinct elements.
+- `Count_at_most_K-1` is the number of subarrays with **at most** `K-1` distinct elements.
+
+### Steps:
+
+1. **Sliding Window + Hashmap**:  
+   - Use two pointers (`l` and `r`) to create a dynamic sliding window.
+   - Expand the window by moving the right pointer (`r`) and track the frequency of elements using a hashmap.
+   
+2. **Adjust the Window**:  
+   - If the number of distinct elements in the window exceeds `K`, shrink the window by moving the left pointer (`l`) until the number of distinct elements is back to `K`.
+
+3. **Count the Subarrays**:  
+   - For each valid window (with at most `K` distinct elements), count the subarrays ending at the current right pointer (`r`), which is `(r - l + 1)`.
+
+4. **Compute Final Result**:  
+   - The number of subarrays with **exactly** `K` distinct elements is obtained by subtracting the result of subarrays with at most `K-1` from those with at most `K`.
+
+### Time Complexity:
+- This approach runs in **O(2N)**, which is optimal. Each element is processed twice: once when expanding the window and once when contracting it.
+
+This method ensures that the problem is solved in linear time, which is highly efficient for large input arrays.
+
+## Note:
+ 1. Sometime **Sliding** **Window** dosn't work on array with negative Numbers
