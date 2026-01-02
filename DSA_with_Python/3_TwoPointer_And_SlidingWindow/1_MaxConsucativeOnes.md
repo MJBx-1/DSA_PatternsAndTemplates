@@ -1,26 +1,21 @@
-### 485. Max Consecutive Ones
-Given a binary array nums and an integer k, return the maximum number of consecutive 1's in the array if you can flip at most k 0's.
+# Sliding Window Pattern for Maximum Consecutive Ones
 
-[LeetCode Link](https://leetcode.com/problems/max-consecutive-ones-iii/description/)
- 
+## Description of the Pattern
 
-#### Example 1:
-Input: nums = [1,1,1,0,0,0,1,1,1,1,0], k = 2
-Output: 6
-Explanation: [1,1,1,0,0,1,1,1,1,1,1]
-Bolded numbers were flipped from 0 to 1. The longest subarray is underlined.
+The sliding window pattern is a powerful technique used to solve problems involving **contiguous subarrays or substrings**. It is especially useful when you're trying to find the **maximum/minimum/target value** over a range of elements in an array or string.
 
+In the context of **maximum consecutive ones**, the goal is to find the longest contiguous subarray that contains only 1s, with the option of flipping at most `k` zeroes to 1s. The sliding window helps maintain a valid window (subarray) by expanding and shrinking the window boundaries as needed.
 
----
+## When to Use It
 
-## Solution
-### BrutForce: O(N^2)
+- **Contiguous Subarrays:** When you're dealing with continuous segments of an array or string.
+- **Maximum/Minimum within Constraints:** When you need to find the longest or shortest valid window under a constraint.
+- **Problems with Flip/Replacement Limits:** When allowed to flip a certain number of elements (like 0s to 1s).
+- **Optimizing Brute Force Solutions:** Converts O(N²) solutions into O(N) time using two pointers.
 
-1. Iterate over the array and for each element do the following:
-   - Iterate from the current element to the end of the array.
-   - Keep track of the number of zeros and ones encountered.
-   - If the number of zeros encountered is less than or equal to `k`, update `max_ones`.
-2. Return `max_ones`.
+## Code Template (Python)
+
+### Brute Force: O(N²)
 ```python
 def maxConsecutiveOnesBF(nums, k):
     max_ones = 0
@@ -37,17 +32,8 @@ def maxConsecutiveOnesBF(nums, k):
             max_ones = max(max_ones, curr_ones + curr_zeros)
     return max_ones
 ```
-### Better: O(2N)
-#### Think: Longest Substring with k`th Zeros  
-#### Approach: Two pointers and Sliding window
 
-### Short Steps:
-
-1. Iterate over the array with two pointers.
-2. Increment right pointer and count the number of 0's and 1's.
-3. If the number of 0's is greater than `k`, increment left pointer and decrement the count of 0's and 1's.
-4. Update the `max_ones` with the maximum count of 1's.
-
+### Optimized Sliding Window: O(2N)
 ```python
 def maxConsecutiveOnes(nums, k):
     max_ones = 0
@@ -66,34 +52,29 @@ def maxConsecutiveOnes(nums, k):
                 curr_ones -= 1
             left += 1
         max_ones = max(max_ones, curr_ones + curr_zeros)
-    return max_ones 
+    return max_ones
 ```
-### Best:O(N)
-#### optimize: Retain max window lenght
 
-### Best:O(N)
-#### optimize: Retain max window lenght
-
-```Python
- def maxConsecutiveOnes(nums, k):
-    """
-    Returns the maximum number of consecutive 1's in the array if you can flip at most k 0's.
-    """
+### Most Efficient: O(N)
+```python
+def maxConsecutiveOnes(nums, k):
     max_ones = 0
     left = 0
-    right = 0
     zeros = 0
-    while right < len(nums):
-        # Expand the window
+    for right in range(len(nums)):
         if nums[right] == 0:
             zeros += 1
-        # Shrink the window if number of zeros is more than k
         while zeros > k:
             if nums[left] == 0:
                 zeros -= 1
             left += 1
-        # Update the max_ones if the current window size is larger
         max_ones = max(max_ones, right - left + 1)
-        right += 1
-    return max_ones 
-    ```
+    return max_ones
+```
+
+## Related LeetCode Questions
+
+- [Max Consecutive Ones III](https://leetcode.com/problems/max-consecutive-ones-iii/)
+- [Max Consecutive Ones I](https://leetcode.com/problems/max-consecutive-ones/)
+- [Max Consecutive Ones II](https://leetcode.com/problems/max-consecutive-ones-ii/)
+- [Longest Substring with At Most K Distinct Characters](https://leetcode.com/problems/longest-substring-with-at-most-k-distinct-characters/)

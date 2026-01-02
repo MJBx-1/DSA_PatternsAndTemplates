@@ -40,7 +40,9 @@ class Solution:
 ```
     CumilativeSum-Target=PreviousCumalativeSum
 ```
-#### Note: Initially I thought to use Sliding window but it faild because it contains -ve nums as well
+#### Note: 
+1. We can't sort this because it alter the position, we need the substring (contigous element)
+2. Initially I thought to use Sliding window but it faild because it may contains -ve nums as well
 ### Algo:
 1. Initialize a hash map `hash_map` to store the first occurrence of each cumulative sum, starting with `{0: -1}` to handle subarrays starting from index 0.
 2. Set `curr_sum = 0` and `max_len = 0`.

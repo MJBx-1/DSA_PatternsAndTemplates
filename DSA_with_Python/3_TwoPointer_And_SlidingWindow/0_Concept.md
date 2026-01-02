@@ -84,6 +84,29 @@ Both techniques are based on manipulating two pointers but are suited for differ
 - **Sliding Window**: Best for problems that require continuous subarrays or substrings and focus on efficiently updating the current window's contents.
 
 
+## Counting Subarrays within a Sliding Window
+
+A common pattern when using the sliding window technique is to count the number of valid subarrays within a given range. This is often achieved using the formula `(right - left + 1)`, where `right` and `left` are the right and left pointers of the window, respectively.
+
+### Explanation of `(right - left + 1)`
+
+When you have a sliding window defined by a `left` and `right` pointer, and you know that the current window meets certain criteria, you can determine the number of valid subarrays that end at the current `right` pointer.
+
+Consider a window `[left, right]` which is a subarray of `arr`. All subarrays ending at `right` must start at or before `left`, and thus they can start at `left`, `left + 1`, `left + 2`, ..., `right`. So, the number of such subarrays is determined by the number of these possible start points, which is `right - left + 1`.
+
+### Example Breakdown
+
+Let's say you have an array `arr = [1, 2, 3, 4, 5]` and the current window is `[2, 3, 4]` (where `left` points to `2` and `right` points to `4`). The valid subarrays ending at `4` within this window are:
+
+1.  `[2, 3, 4]` (starting from `left`)
+2.  `[3, 4]` (starting from `left + 1`)
+3.  `[4]` (starting from `right`)
+
+Here `left` is index 1 and `right` is index 3. So, `(right - left + 1)` = `(3 - 1 + 1)` = `3`, which matches our count of subarrays.
+
+### Code Example
+
+
 ## Types
 
 ### 1. Count Subarrays with *Exactly* K Distinct Elements
